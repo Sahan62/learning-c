@@ -4,6 +4,7 @@
 
 #define MAX_SIZE 20
 #define ABC 26
+#define ASCII 65
 
 // using this function to check if all values are zero
 bool allZeros(int arr[], int size) {
@@ -36,137 +37,12 @@ int main(){
 
     for (int i = 0; i < MAX_SIZE; i++){
 
-        switch (c = toupper(word1[i])){
+        // In C, every character is stored as a number using the ASCII encoding, where char values map to integers from 0 to 127. uppercase goes from 65 to-90
 
-            case 'A':
-                repetitions[0]++;
-                break;
+        c = toupper(word1[i]);
 
-                
-            case 'B':
-                repetitions[1]++;
-                break;
-
-                
-            case 'C':
-                repetitions[2]++;
-                break;
-
-                
-            case 'D':
-                repetitions[3]++;
-                break;
-
-                
-            case 'E':
-                repetitions[4]++;
-                break;
-
-                
-            case 'F':
-                repetitions[5]++;
-                break;
-
-                
-            case 'G':
-                repetitions[6]++;
-                break;
-
-                
-            case 'H':
-                repetitions[7]++;
-                break;
-
-                
-            case 'I':
-                repetitions[8]++;
-                break;
-
-                
-            case 'J':
-                repetitions[9]++;
-                break;
-
-                
-            case 'K':
-                repetitions[10]++;
-                break;
-
-                
-            case 'L':
-                repetitions[11]++;
-                break;
-
-                
-            case 'M':
-                repetitions[12]++;
-                break;
-
-                
-            case 'N':
-                repetitions[13]++;
-                break;
-
-                
-            case 'O':
-                repetitions[14]++;
-                break;
-
-                
-            case 'P':
-                repetitions[15]++;
-                break;
-
-                
-            case 'Q':
-                repetitions[16]++;
-                break;
-
-                
-            case 'R':
-                repetitions[17]++;
-                break;
-
-                
-            case 'S':
-                repetitions[18]++;
-                break;
-
-                
-            case 'T':
-                repetitions[19]++;
-                break;
-
-                
-            case 'U':
-                repetitions[20]++;
-                break;
-
-                
-            case 'V':
-                repetitions[21]++;
-                break;
-
-                
-            case 'W':
-                repetitions[22]++;
-                break;
-
-                
-            case 'X':
-                repetitions[23]++;
-                break;
-
-                
-            case 'Y':
-                repetitions[24]++;
-                break;
-
-                
-            case 'Z':
-                repetitions[25]++;
-                break;
-        }
+        // subtracting the ASCII encoding
+        repetitions[c-ASCII]++;
     }
   
     for (int i=0; i < ABC; i++){
@@ -188,139 +64,15 @@ int main(){
 
 
 
-        for (int i = 0; i < MAX_SIZE; i++){
+    for (int i = 0; i < MAX_SIZE; i++){
 
-        switch (c = toupper(word2[i])){
+        // In C, every character is stored as a number using the ASCII encoding, where char values map to integers from 0 to 127. uppercase goes from 65 to-90
 
-            case 'A':
-                repetitions[0]--;
-                break;
+        c = toupper(word2[i]);
 
-                
-            case 'B':
-                repetitions[1]--;
-                break;
-
-                
-            case 'C':
-                repetitions[2]--;
-                break;
-
-                
-            case 'D':
-                repetitions[3]--;
-                break;
-
-                
-            case 'E':
-                repetitions[4]--;
-                break;
-
-                
-            case 'F':
-                repetitions[5]--;
-                break;
-
-                
-            case 'G':
-                repetitions[6]--;
-                break;
-
-                
-            case 'H':
-                repetitions[7]--;
-                break;
-
-                
-            case 'I':
-                repetitions[8]--;
-                break;
-
-                
-            case 'J':
-                repetitions[9]--;
-                break;
-
-                
-            case 'K':
-                repetitions[10]--;
-                break;
-
-                
-            case 'L':
-                repetitions[11]--;
-                break;
-
-                
-            case 'M':
-                repetitions[12]--;
-                break;
-
-                
-            case 'N':
-                repetitions[13]--;
-                break;
-
-                
-            case 'O':
-                repetitions[14]--;
-                break;
-
-                
-            case 'P':
-                repetitions[15]--;
-                break;
-
-                
-            case 'Q':
-                repetitions[16]--;
-                break;
-
-                
-            case 'R':
-                repetitions[17]--;
-                break;
-
-                
-            case 'S':
-                repetitions[18]--;
-                break;
-
-                
-            case 'T':
-                repetitions[19]--;
-                break;
-
-                
-            case 'U':
-                repetitions[20]--;
-                break;
-
-                
-            case 'V':
-                repetitions[21]--;
-                break;
-
-                
-            case 'W':
-                repetitions[22]--;
-                break;
-
-                
-            case 'X':
-                repetitions[23]--;
-                break;
-
-                
-            case 'Y':
-                repetitions[24]--;
-                break;
-
-                
-            case 'Z':
-                repetitions[25]--;
-                break;
-        }
+        // subtracting the ASCII encoding, value has the be larger than 0 --> negative values dont make sense here
+        if (repetitions[c-ASCII] > 0)
+        repetitions[c-ASCII]--;
     }
 
       for (int i=0; i < ABC; i++){
