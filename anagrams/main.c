@@ -2,7 +2,6 @@
 #include <ctype.h>
 #include <stdbool.h>
 
-#define MAX_SIZE 20
 #define ABC 26
 
 // using this function to check if all values are zero
@@ -15,72 +14,51 @@ bool allZeros(int arr[], int size) {
     return true;
 }
 
-int main(){
+int main(void){
 
     int c;
-    int i = 0;
-
-    // array where word1 is stored
-    char word1 [MAX_SIZE] = {0};
-    // array where word2 is stored
-    char word2 [MAX_SIZE] = {0};
     // array where the number of each letter is stored
     int repetitions[ABC] = {0};
 
     printf("Enter the first word: ");
 
+    while ((c = getchar()) != '\n' && c != EOF) {
 
-    while((c = getchar()) != '\n' && i < MAX_SIZE)
-        word1[i++] = c;
+        // Convert c to uppercase
+        c = toupper(c);
 
-
-    for (int i = 0; i < MAX_SIZE; i++){
-
-        // In C, every character is stored as a number using the ASCII encoding, where char values map to integers from 0 to 127. uppercase goes from 65 to-90
-
-        c = toupper(word1[i]);
-        
-        if (isalpha(c))
-        // subtracting the ASCII encoding
-        repetitions[c-'A']++;
+        // Check if c is a letter
+            if (isalpha(c)) {
+        // subtracting the ASCII encoding A = 65
+            repetitions[c-'A']++;
+        }
     }
-  
+
     for (int i=0; i < ABC; i++){
         printf("%d ", repetitions[i]);
     }
 
     printf("%c", '\n');
-    
-    
-
     printf("Enter the second word: ");
 
-    // Setting the i to zero so second array starts at index zero and not the index-value equal to the length of first word
-    i = 0;
+    while ((c = getchar()) != '\n' && c != EOF) {
 
-    while((c = getchar()) != '\n' && i < MAX_SIZE)
-        word2[i++] = c;
+        // Convert c to uppercase
+        c = toupper(c);
 
-
-
-
-    for (int i = 0; i < MAX_SIZE; i++){
-
-        // In C, every character is stored as a number using the ASCII encoding, where char values map to integers from 0 to 127. uppercase goes from 65 to-90
-
-        c = toupper(word2[i]);
-
-        // subtracting the ASCII encoding
-        if (isalpha(c)) {
+        // Check if c is a letter
+            if (isalpha(c)) {
+        // subtracting the ASCII encoding A = 65
             repetitions[c-'A']--;
         }
     }
+    
 
       for (int i=0; i < ABC; i++){
         printf("%d ", repetitions[i]);
     }
 
-    printf("%c", '\n');
+    printf("\n");
     
 
     // checking if all values are zero
@@ -90,5 +68,8 @@ int main(){
     else {
     printf("The words are not anagrams\n");
     }
+
+
+    return 0;
 
 }
