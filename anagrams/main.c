@@ -4,7 +4,6 @@
 
 #define MAX_SIZE 20
 #define ABC 26
-#define ASCII 65
 
 // using this function to check if all values are zero
 bool allZeros(int arr[], int size) {
@@ -40,9 +39,10 @@ int main(){
         // In C, every character is stored as a number using the ASCII encoding, where char values map to integers from 0 to 127. uppercase goes from 65 to-90
 
         c = toupper(word1[i]);
-
+        
+        if (isalpha(c))
         // subtracting the ASCII encoding
-        repetitions[c-ASCII]++;
+        repetitions[c-'A']++;
     }
   
     for (int i=0; i < ABC; i++){
@@ -70,9 +70,10 @@ int main(){
 
         c = toupper(word2[i]);
 
-        // subtracting the ASCII encoding, value has the be larger than 0 --> negative values dont make sense here
-        if (repetitions[c-ASCII] > 0)
-        repetitions[c-ASCII]--;
+        // subtracting the ASCII encoding
+        if (isalpha(c)) {
+            repetitions[c-'A']--;
+        }
     }
 
       for (int i=0; i < ABC; i++){
