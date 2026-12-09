@@ -179,6 +179,8 @@ int main(){
 
     printf("Enter the second word: ");
 
+    // Setting the i to zero so second array starts at index zero and not the index-value equal to the length of first word
+    i = 0;
 
     while((c = getchar()) != '\n' && i < MAX_SIZE)
         word2[i++] = c;
