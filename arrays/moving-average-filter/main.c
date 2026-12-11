@@ -6,21 +6,23 @@
 
 int main(void){
 
-float measurements[N] = {12, 15, 9, 18, 12, 15, 21, 18};
-float filtered[FILTERED_SIZE] = {0};
-
-
-for (int i = 0; i < FILTERED_SIZE; i++){
+    float measurements[N] = {12, 15, 9, 18, 12, 15, 21, 18};
+    float filtered[FILTERED_SIZE] = {0};
     float sum = 0;
-    for (int j = i; j < i + WINDOW_SIZE; j++){
-        sum += measurements[j];
+
+
+    for (int i = 0; i < WINDOW_SIZE; i++){
+
+        sum += measurements[i];
     }
-        // printf("The sum is: %f\n", sum);
-        float avg = sum/WINDOW_SIZE;
-        // printf("The avg is: %f\n", avg);
-        filtered[i] = avg;
-        sum = 0;
-    }
+
+    filtered [0] = sum/WINDOW_SIZE;
+
+    for (int i = 1; i < FILTERED_SIZE; i++){
+     
+            sum = sum - measurements[i - 1] + measurements[i + WINDOW_SIZE - 1];
+            filtered[i] = sum / WINDOW_SIZE;
+        }
 
 printf("Original: ");
 
