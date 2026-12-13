@@ -5,9 +5,9 @@
 #define ABC 26
 
 // using this function to check if all values are zero
-bool allZeros(int arr[], int size) {
+bool allZeros(int buffer[], int size) {
     for (int i = 0; i < size; i++) {
-        if (arr[i] != 0) {
+        if (buffer[i] != 0) {
             return false;
         }
     }
