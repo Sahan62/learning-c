@@ -1,0 +1,7 @@
+# Ignore compiled executables
+*.exe
+
+# debugging files
+.vscode/*
+
+
